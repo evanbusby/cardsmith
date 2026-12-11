@@ -1,0 +1,746 @@
+{
+  "format": "recall-deck",
+  "version": 1,
+  "label": "Source-grounded: each card's excerpt was checked against the source text.",
+  "deck": {
+    "name": "Compound Interest",
+    "topic": "",
+    "grounded": true,
+    "source_desc": "sample_source.txt",
+    "source_text": "Compound Interest: A Beginner's Guide\n\nWhen you put money into a savings account, the bank pays you for letting it use your money. That payment is called interest. The amount you deposit at the start is called the principal. The annual interest rate is the percentage of the principal that is paid as interest over one year.\n\nSimple interest is calculated only on the principal. If you deposit 1,000 dollars at a simple interest rate of 5 percent, you earn 50 dollars every year, no matter how long the money stays in the account. After ten years you would have earned 500 dollars in interest.\n\nCompound interest is different. With compound interest, the interest you earn is added to the balance, and the next period's interest is calculated on the new, larger balance. In other words, you earn interest on your interest. The same 1,000 dollars at 5 percent compounded annually grows to 1,050 dollars after one year, and then earns 52.50 dollars in the second year, because 5 percent of 1,050 is 52.50.\n\nThe compound interest formula is A = P(1 + r/n)^(nt). In this formula, A is the final amount, P is the principal, r is the annual rate written as a decimal, n is the number of times interest is compounded per year, and t is the number of years. To use it, first convert the percentage to a decimal, then divide by n, add 1, raise the result to the power nt, and multiply by P.\n\nCompounding frequency matters, but less than most people expect. Compounding more often, such as monthly instead of annually, gives a slightly higher final amount because interest starts earning interest sooner. The difference between monthly and daily compounding is usually tiny.\n\nTime matters far more than frequency. Because growth builds on itself, the balance curves upward instead of rising in a straight line. A straight line describes simple interest; a curve that gets steeper describes compound interest. This is why starting to save early is so powerful.\n\nThe rule of 72 is a quick way to estimate how long money takes to double. Divide 72 by the annual interest rate as a percentage. At 6 percent, money doubles in about 12 years, because 72 divided by 6 is 12. The rule is an approximation and works best for rates between about 5 and 10 percent.\n\nInterest works in the opposite direction on debt. When you borrow money, compound interest makes the amount you owe grow, which is why unpaid credit card balances can become large quickly.",
+    "overview": {
+      "title": "Compound Interest",
+      "what_it_is": "Compound interest is interest that is paid on both your original money and on the interest it has already earned. It is the reason savings can grow along a curve instead of a straight line.",
+      "why_it_matters": "It explains why saving early is powerful and why unpaid debt can balloon. A few simple tools, a formula and a quick doubling rule, let you estimate growth yourself.",
+      "core_ideas": [
+        {
+          "name": "Principal and interest rate",
+          "one_line": "The principal is the money you start with, and the interest rate is the percentage paid on it each year."
+        },
+        {
+          "name": "Simple interest",
+          "one_line": "Interest calculated only on the original principal, so it is the same every year."
+        },
+        {
+          "name": "Compound interest",
+          "one_line": "Interest is added to the balance, so each period's interest is calculated on a larger balance."
+        },
+        {
+          "name": "Compound interest formula",
+          "one_line": "A = P(1 + r/n)^(nt) gives the final amount after t years."
+        },
+        {
+          "name": "Compounding frequency",
+          "one_line": "How many times per year interest is added; it matters less than time."
+        },
+        {
+          "name": "Rule of 72",
+          "one_line": "A shortcut: divide 72 by the rate to estimate the years needed to double money."
+        },
+        {
+          "name": "Compound interest on debt",
+          "one_line": "The same compounding that grows savings makes borrowed amounts grow."
+        }
+      ],
+      "relationships": [
+        {
+          "from": "Principal and interest rate",
+          "to": "Simple interest",
+          "label": "are the two inputs of"
+        },
+        {
+          "from": "Simple interest",
+          "to": "Compound interest",
+          "label": "is the baseline that is improved by"
+        },
+        {
+          "from": "Compound interest",
+          "to": "Compound interest formula",
+          "label": "is calculated with"
+        },
+        {
+          "from": "Compound interest formula",
+          "to": "Compounding frequency",
+          "label": "includes the variable n for"
+        },
+        {
+          "from": "Compound interest",
+          "to": "Rule of 72",
+          "label": "is estimated quickly by"
+        },
+        {
+          "from": "Compound interest",
+          "to": "Compound interest on debt",
+          "label": "also works against borrowers in"
+        }
+      ]
+    },
+    "mermaid": "flowchart TD\n  subgraph U1[Unit 1]\n    c0[\"Principal and interest rate\"]\n    c1[\"Simple interest\"]\n    c2[\"Compound interest\"]\n  end\n  subgraph U2[Unit 2]\n    c3[\"Compound interest formula\"]\n    c4[\"Compounding frequency\"]\n    c5[\"Rule of 72\"]\n  end\n  subgraph U3[Unit 3]\n    c6[\"Compound interest on debt\"]\n  end\n  c0 --> c1\n  c1 --> c2\n  c2 --> c3\n  c3 --> c4\n  c2 --> c5\n  c2 --> c6"
+  },
+  "concepts": [
+    {
+      "key": "principal-and-interest-rate",
+      "name": "Principal and interest rate",
+      "summary": "The principal is the money you start with, and the interest rate is the percentage paid on it each year.",
+      "kind": "conceptual",
+      "prerequisites": [],
+      "unit": 1,
+      "position": 0,
+      "lesson": "When you deposit money, the bank pays you interest for using it. The money you start with is the principal. The interest rate says what percentage of the principal is paid per year.",
+      "example": "Deposit 1,000 dollars at 5 percent a year: the principal is 1,000 dollars and the rate is 5 percent.",
+      "non_example": "The 50 dollars you earn in a year is not the principal; it is the interest.",
+      "visual": "Sketch a jar labelled 'principal' with a small arrow of coins flowing in each year labelled 'interest'.",
+      "worked_example": {}
+    },
+    {
+      "key": "simple-interest",
+      "name": "Simple interest",
+      "summary": "Interest calculated only on the original principal, so it is the same every year.",
+      "kind": "conceptual",
+      "prerequisites": [
+        "principal-and-interest-rate"
+      ],
+      "unit": 1,
+      "position": 1,
+      "lesson": "Simple interest is figured on the principal only. Each year pays the same amount, because the principal never changes.",
+      "example": "1,000 dollars at 5 percent simple interest earns 50 dollars each year, or 500 dollars after ten years.",
+      "non_example": "Earning 52.50 dollars in year two is not simple interest; that amount comes from a larger balance.",
+      "visual": "Draw a straight line rising by equal steps each year, one step per 50 dollars.",
+      "worked_example": {}
+    },
+    {
+      "key": "compound-interest",
+      "name": "Compound interest",
+      "summary": "Interest is added to the balance, so each period's interest is calculated on a larger balance.",
+      "kind": "conceptual",
+      "prerequisites": [
+        "simple-interest"
+      ],
+      "unit": 1,
+      "position": 2,
+      "lesson": "With compound interest the interest you earn is added to the balance. Next period's interest is then figured on that larger balance, so you earn interest on your interest.",
+      "example": "1,000 dollars at 5 percent compounded annually becomes 1,050 dollars after year one, then earns 52.50 dollars in year two.",
+      "non_example": "A flat 50 dollars every year is simple interest, not compound interest, because earlier interest never earns more interest.",
+      "visual": "Sketch a curve that steepens each year next to a straight line for simple interest.",
+      "worked_example": {}
+    },
+    {
+      "key": "compound-interest-formula",
+      "name": "Compound interest formula",
+      "summary": "A = P(1 + r/n)^(nt) gives the final amount after t years.",
+      "kind": "procedural",
+      "prerequisites": [
+        "compound-interest"
+      ],
+      "unit": 2,
+      "position": 3,
+      "lesson": "The formula A = P(1 + r/n)^(nt) gives the final amount. Convert the rate to a decimal, divide by n, add 1, raise to the power nt, and multiply by P.",
+      "example": "With P = 1,000, r = 0.05, n = 1 and t = 2, A = 1,000 x 1.05^2 = 1,102.50 dollars.",
+      "non_example": "Using 5 instead of 0.05 for r is a common mistake and gives an absurdly large answer.",
+      "visual": "Draw the formula as a pipeline of boxes: rate to decimal, divide by n, add 1, raise to nt, multiply by P.",
+      "worked_example": {
+        "problem": "Find the amount after 2 years if 1,000 dollars earns 6 percent compounded annually.",
+        "steps": [
+          "Identify P = 1,000, r = 0.06, n = 1, t = 2.",
+          "Compute r/n = 0.06.",
+          "Add 1 to get 1.06.",
+          "Raise to the power nt = 2: 1.06^2 = 1.1236.",
+          "Multiply by P: 1,000 x 1.1236 = 1,123.60."
+        ],
+        "answer": "1,123.60 dollars"
+      }
+    },
+    {
+      "key": "compounding-frequency",
+      "name": "Compounding frequency",
+      "summary": "How many times per year interest is added; it matters less than time.",
+      "kind": "conceptual",
+      "prerequisites": [
+        "compound-interest-formula"
+      ],
+      "unit": 2,
+      "position": 4,
+      "lesson": "Frequency says how often interest is added. More frequent compounding helps a little because interest starts earning interest sooner, but time matters much more.",
+      "example": "Monthly compounding ends slightly above annual compounding at the same rate.",
+      "non_example": "Believing daily compounding doubles your money faster than monthly compounding is a misconception; the gap is tiny.",
+      "visual": "Sketch two almost overlapping curves (monthly and daily) and one clearly lower curve over a much shorter time.",
+      "worked_example": {}
+    },
+    {
+      "key": "rule-of-72",
+      "name": "Rule of 72",
+      "summary": "A shortcut: divide 72 by the rate to estimate the years needed to double money.",
+      "kind": "procedural",
+      "prerequisites": [
+        "compound-interest"
+      ],
+      "unit": 2,
+      "position": 5,
+      "lesson": "Divide 72 by the annual rate as a percentage to estimate the years needed to double money. It is an approximation that works best for rates of about 5 to 10 percent.",
+      "example": "At 6 percent, 72 divided by 6 gives about 12 years to double.",
+      "non_example": "Using 0.06 instead of 6 gives 1,200 years, which shows the rate must be a percentage here.",
+      "visual": "Draw a clock face labelled 72 divided by the rate, with the result written on the dial in years.",
+      "worked_example": {
+        "problem": "About how long does money take to double at 8 percent?",
+        "steps": [
+          "Divide 72 by the rate as a percentage.",
+          "72 / 8 = 9."
+        ],
+        "answer": "About 9 years"
+      }
+    },
+    {
+      "key": "compound-interest-on-debt",
+      "name": "Compound interest on debt",
+      "summary": "The same compounding that grows savings makes borrowed amounts grow.",
+      "kind": "conceptual",
+      "prerequisites": [
+        "compound-interest"
+      ],
+      "unit": 3,
+      "position": 6,
+      "lesson": "Compounding works for borrowers in the opposite direction. Interest that is added to what you owe is charged interest again, so an unpaid balance can balloon.",
+      "example": "An unpaid credit card balance grows because each month's interest is added to what you owe.",
+      "non_example": "A savings account that grows is compounding in your favour, not against you.",
+      "visual": "Sketch the same steepening curve as savings but labelled 'amount owed' and colour it red.",
+      "worked_example": {}
+    }
+  ],
+  "cards": [
+    {
+      "concept_key": "principal-and-interest-rate",
+      "type": "cloze",
+      "front": "The amount of money you deposit at the start is called the {{c1::principal}}.",
+      "back": "principal",
+      "explanation": "The principal is the base that interest is paid on.",
+      "misconception": "Calling the earned interest the principal.",
+      "excerpt": "The amount you deposit at the start is called the principal",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "principal-and-interest-rate",
+      "type": "qa",
+      "front": "What does the annual interest rate measure?",
+      "back": "The percentage of the principal paid as interest over one year.",
+      "explanation": "The rate scales the principal into a yearly payment.",
+      "misconception": "Thinking the rate is a dollar amount.",
+      "excerpt": "The annual interest rate is the percentage of the principal that is paid as interest over one year",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "principal-and-interest-rate",
+      "type": "elaborate",
+      "front": "Why does a bank pay you interest on a savings deposit?",
+      "back": "Because the bank is using your money, and interest is the payment for letting it use that money.",
+      "explanation": "Interest is the price of lending money.",
+      "misconception": "Thinking interest is a gift or a fee you pay.",
+      "excerpt": "the bank pays you for letting it use your money",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "principal-and-interest-rate",
+      "type": "discriminate",
+      "front": "Which of these amounts is the principal, and why?",
+      "back": "The 1,000 dollars first deposited, because the principal is the starting amount; 50 dollars is interest and 5 percent is the rate.",
+      "explanation": "Only the starting deposit is the principal.",
+      "misconception": "Treating any dollar amount in the story as the principal.",
+      "excerpt": "The amount you deposit at the start is called the principal",
+      "key_points": [],
+      "options": [
+        "The 1,000 dollars first deposited",
+        "The 50 dollars earned in a year",
+        "The 5 percent yearly rate"
+      ],
+      "grounded": true
+    },
+    {
+      "concept_key": "principal-and-interest-rate",
+      "type": "pretest",
+      "front": "What do you think the word 'principal' means when talking about a bank account?",
+      "back": "The amount of money you start with.",
+      "explanation": "Principal is the starting amount that interest is calculated on.",
+      "misconception": "",
+      "excerpt": "The amount you deposit at the start is called the principal",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "simple-interest",
+      "type": "cloze",
+      "front": "Simple interest is calculated only on the {{c1::principal}}, so the yearly amount never changes.",
+      "back": "principal",
+      "explanation": "The base never grows, so neither does the payment.",
+      "misconception": "Thinking simple interest uses the growing balance.",
+      "excerpt": "Simple interest is calculated only on the principal",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "simple-interest",
+      "type": "qa",
+      "front": "How much simple interest does 1,000 dollars earn in one year at 5 percent?",
+      "back": "50 dollars",
+      "explanation": "5 percent of 1,000 is 50.",
+      "misconception": "Adding the principal to the answer.",
+      "excerpt": "you earn 50 dollars every year",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "simple-interest",
+      "type": "qa",
+      "front": "After ten years, how much interest does 1,000 dollars at 5 percent simple interest earn in total?",
+      "back": "500 dollars",
+      "explanation": "Ten years of 50 dollars each.",
+      "misconception": "Forgetting to multiply by the number of years.",
+      "excerpt": "After ten years you would have earned 500 dollars in interest",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "simple-interest",
+      "type": "elaborate",
+      "front": "Why does simple interest stay the same each year?",
+      "back": "Because it is always calculated on the original principal, which never changes.",
+      "explanation": "Same base, same payment.",
+      "misconception": "Thinking earned interest is re-used.",
+      "excerpt": "Simple interest is calculated only on the principal",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "simple-interest",
+      "type": "explain",
+      "front": "Explain simple interest in your own words.",
+      "back": "Simple interest is paid only on the original deposit, so you earn the same amount every year however long the money stays.",
+      "explanation": "It is the plain, non-growing version of interest.",
+      "misconception": "Mixing it up with compounding.",
+      "excerpt": "Simple interest is calculated only on the principal",
+      "key_points": [
+        "Calculated only on the principal",
+        "The same amount every year"
+      ],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "simple-interest",
+      "type": "pretest",
+      "front": "If you earn 5 percent simple interest on 1,000 dollars, how much do you earn in year two?",
+      "back": "50 dollars, the same as year one.",
+      "explanation": "Simple interest ignores earlier interest.",
+      "misconception": "",
+      "excerpt": "you earn 50 dollars every year, no matter how long the money stays in the account",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest",
+      "type": "cloze",
+      "front": "With compound interest, you earn interest on your {{c1::interest}}.",
+      "back": "interest",
+      "explanation": "Earned interest joins the balance and earns more.",
+      "misconception": "Thinking only the original deposit earns.",
+      "excerpt": "you earn interest on your interest",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest",
+      "type": "qa",
+      "front": "In the second year, how much interest does 1,000 dollars earn at 5 percent compounded annually?",
+      "back": "52.50 dollars",
+      "explanation": "The balance is 1,050 dollars, and 5 percent of that is 52.50.",
+      "misconception": "Answering 50 dollars, as if simple interest applied.",
+      "excerpt": "then earns 52.50 dollars in the second year",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest",
+      "type": "elaborate",
+      "front": "Why is the second year's interest larger than the first year's under compound interest?",
+      "back": "Because the first year's interest was added to the balance, so the 5 percent is applied to 1,050 instead of 1,000.",
+      "explanation": "A bigger balance earns a bigger payment.",
+      "misconception": "Thinking the rate itself increased.",
+      "excerpt": "5 percent of 1,050 is 52.50",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest",
+      "type": "discriminate",
+      "front": "Which of these describes compound interest, and why?",
+      "back": "The second one: interest is added to the balance, so later interest is calculated on a larger amount.",
+      "explanation": "Compounding means interest joins the balance.",
+      "misconception": "Choosing the fixed yearly payment.",
+      "excerpt": "the interest you earn is added to the balance",
+      "key_points": [],
+      "options": [
+        "Interest is always paid on the original deposit only",
+        "Interest is added to the balance and then earns more interest",
+        "The bank pays a fixed 50 dollars every year"
+      ],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest",
+      "type": "explain",
+      "front": "Explain why compound interest makes money grow faster than simple interest.",
+      "back": "Each period's interest is added to the balance, so the next period's interest is calculated on a larger balance and the growth builds on itself.",
+      "explanation": "It is growth on growth.",
+      "misconception": "Thinking the rate is higher.",
+      "excerpt": "the next period's interest is calculated on the new, larger balance",
+      "key_points": [
+        "Interest is added to the balance",
+        "Later interest is calculated on a larger balance"
+      ],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest",
+      "type": "pretest",
+      "front": "What do you think 'earning interest on your interest' means?",
+      "back": "Interest already earned is added to the balance and earns interest too.",
+      "explanation": "That is the core of compounding.",
+      "misconception": "",
+      "excerpt": "you earn interest on your interest",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-formula",
+      "type": "cloze",
+      "front": "In the compound interest formula, the letter {{c1::n}} stands for the number of times interest is compounded per year.",
+      "back": "n",
+      "explanation": "n sets how often interest is added.",
+      "misconception": "Confusing n with the number of years.",
+      "excerpt": "n is the number of times interest is compounded per year",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-formula",
+      "type": "qa",
+      "front": "In A = P(1 + r/n)^(nt), what does A represent?",
+      "back": "The final amount.",
+      "explanation": "A is the result of the calculation.",
+      "misconception": "Thinking A is the annual rate.",
+      "excerpt": "A is the final amount",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-formula",
+      "type": "qa",
+      "front": "Before using the compound interest formula, how must the annual rate be written?",
+      "back": "As a decimal, such as 0.05 for 5 percent.",
+      "explanation": "The formula expects a fraction, not a percentage.",
+      "misconception": "Plugging in 5 instead of 0.05.",
+      "excerpt": "r is the annual rate written as a decimal",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-formula",
+      "type": "faded",
+      "front": "Complete the step: 1,000 dollars at 5 percent compounded annually for 2 years. r/n = 0.05, then 1 + r/n = ___, then raise to the power nt = 2.",
+      "back": "1.05 (then 1.05^2 = 1.1025, so A = 1,102.50 dollars)",
+      "explanation": "Add 1 to the per-period rate, then raise it to nt.",
+      "misconception": "Forgetting to add 1.",
+      "excerpt": "divide by n, add 1, raise the result to the power nt, and multiply by P",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-formula",
+      "type": "problem",
+      "front": "Using A = P(1 + r/n)^(nt), find the amount after 3 years when 2,000 dollars earns 4 percent compounded annually.",
+      "back": "A = 2,000 x 1.04^3 = 2,249.73 dollars (approximately).",
+      "explanation": "With n = 1 the exponent is just t = 3.",
+      "misconception": "Using 4 instead of 0.04.",
+      "excerpt": "convert the percentage to a decimal",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-formula",
+      "type": "explain",
+      "front": "Explain how you would use the compound interest formula, step by step.",
+      "back": "Convert the rate to a decimal, divide it by n, add 1, raise that to the power nt, then multiply by the principal P.",
+      "explanation": "Following the order of operations gives the final amount.",
+      "misconception": "Multiplying by P before raising to the power.",
+      "excerpt": "raise the result to the power nt, and multiply by P",
+      "key_points": [
+        "Convert the rate to a decimal",
+        "Divide by n, add 1, and raise to the power nt",
+        "Multiply the result by P"
+      ],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-formula",
+      "type": "pretest",
+      "front": "What do you think the letters P, r, n and t stand for in a compound interest formula?",
+      "back": "P is the principal, r the annual rate as a decimal, n the compounding periods per year, t the years.",
+      "explanation": "Each letter is one input of the growth calculation.",
+      "misconception": "",
+      "excerpt": "P is the principal, r is the annual rate written as a decimal",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compounding-frequency",
+      "type": "cloze",
+      "front": "Compounding more often, such as monthly instead of annually, gives a slightly {{c1::higher}} final amount.",
+      "back": "higher",
+      "explanation": "Interest starts earning interest sooner.",
+      "misconception": "Thinking it lowers the amount.",
+      "excerpt": "gives a slightly higher final amount because interest starts earning interest sooner",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compounding-frequency",
+      "type": "elaborate",
+      "front": "Why does more frequent compounding give a slightly higher final amount?",
+      "back": "Because interest starts earning interest sooner.",
+      "explanation": "Earlier additions get more time to grow.",
+      "misconception": "Thinking the rate itself rises.",
+      "excerpt": "gives a slightly higher final amount because interest starts earning interest sooner",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compounding-frequency",
+      "type": "qa",
+      "front": "How big is the difference between monthly and daily compounding, usually?",
+      "back": "Tiny; it is usually very small.",
+      "explanation": "Beyond monthly, extra frequency adds little.",
+      "misconception": "Expecting a large jump.",
+      "excerpt": "The difference between monthly and daily compounding is usually tiny",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compounding-frequency",
+      "type": "discriminate",
+      "front": "Which matters more for final growth, compounding frequency or time, and why?",
+      "back": "Time, because growth builds on itself, so each extra year adds more than the one before.",
+      "explanation": "Time compounds; frequency only nudges.",
+      "misconception": "Chasing frequency instead of starting early.",
+      "excerpt": "Time matters far more than frequency",
+      "key_points": [],
+      "options": [
+        "Compounding frequency",
+        "Time"
+      ],
+      "grounded": true
+    },
+    {
+      "concept_key": "compounding-frequency",
+      "type": "explain",
+      "front": "Explain in your own words why compounding frequency matters less than most people expect.",
+      "back": "More frequent compounding only helps slightly, and the gap between monthly and daily is tiny, while time keeps building growth on growth.",
+      "explanation": "Small effect per period, large effect from time.",
+      "misconception": "Overvaluing frequency.",
+      "excerpt": "Compounding frequency matters, but less than most people expect",
+      "key_points": [
+        "More frequent compounding only helps slightly",
+        "The gap between monthly and daily is tiny"
+      ],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compounding-frequency",
+      "type": "pretest",
+      "front": "If the same yearly rate is paid monthly instead of yearly, how big a difference do you think it makes?",
+      "back": "Slightly higher, but the difference is small.",
+      "explanation": "Frequency has a small effect.",
+      "misconception": "",
+      "excerpt": "Compounding more often, such as monthly instead of annually, gives a slightly higher final amount",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "rule-of-72",
+      "type": "cloze",
+      "front": "The rule of 72 estimates the time to double by dividing {{c1::72}} by the annual interest rate.",
+      "back": "72",
+      "explanation": "The constant 72 makes the estimate easy to compute.",
+      "misconception": "Dividing by 100 instead.",
+      "excerpt": "Divide 72 by the annual interest rate as a percentage",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "rule-of-72",
+      "type": "qa",
+      "front": "Using the rule of 72, about how long does money take to double at 6 percent?",
+      "back": "About 12 years, because 72 divided by 6 is 12.",
+      "explanation": "Divide 72 by the rate.",
+      "misconception": "Dividing the rate by 72.",
+      "excerpt": "At 6 percent, money doubles in about 12 years",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "rule-of-72",
+      "type": "faded",
+      "front": "Estimate the doubling time at 9 percent: 72 divided by 9 = ___ years.",
+      "back": "8 years",
+      "explanation": "72 divided by 9 is 8.",
+      "misconception": "Using 0.09 as the rate.",
+      "excerpt": "Divide 72 by the annual interest rate as a percentage",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "rule-of-72",
+      "type": "problem",
+      "front": "Using the rule of 72, estimate how many years it takes money to double at 4 percent.",
+      "back": "72 divided by 4 is 18, so about 18 years.",
+      "explanation": "Divide 72 by the rate in percent.",
+      "misconception": "Using 0.04 as the rate.",
+      "excerpt": "Divide 72 by the annual interest rate as a percentage",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "rule-of-72",
+      "type": "qa",
+      "front": "For which range of interest rates does the rule of 72 work best?",
+      "back": "Rates between about 5 and 10 percent.",
+      "explanation": "Outside this range the estimate drifts.",
+      "misconception": "Believing it is exact for all rates.",
+      "excerpt": "works best for rates between about 5 and 10 percent",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "rule-of-72",
+      "type": "elaborate",
+      "front": "Why is the rule of 72 only an estimate?",
+      "back": "It is an approximation that works best for rates of about 5 to 10 percent.",
+      "explanation": "It simplifies the real growth curve.",
+      "misconception": "Treating the result as exact.",
+      "excerpt": "The rule is an approximation",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "rule-of-72",
+      "type": "pretest",
+      "front": "Without a calculator, how could you roughly guess how long money takes to double at 6 percent?",
+      "back": "Divide 72 by 6 to get about 12 years.",
+      "explanation": "The rule of 72 is a quick estimate.",
+      "misconception": "",
+      "excerpt": "Divide 72 by the annual interest rate as a percentage",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-on-debt",
+      "type": "elaborate",
+      "front": "Why can unpaid credit card balances become large quickly?",
+      "back": "Compound interest makes the amount owed grow, because interest is added to the balance.",
+      "explanation": "Interest on interest applies to debt as well.",
+      "misconception": "Thinking debt grows only by new purchases.",
+      "excerpt": "compound interest makes the amount you owe grow",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-on-debt",
+      "type": "cloze",
+      "front": "When you borrow money, compound interest makes the amount you {{c1::owe}} grow.",
+      "back": "owe",
+      "explanation": "Compounding applies to debt too.",
+      "misconception": "Thinking compounding only helps savers.",
+      "excerpt": "compound interest makes the amount you owe grow",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-on-debt",
+      "type": "discriminate",
+      "front": "Which situation shows compound interest working against you, and why?",
+      "back": "The unpaid credit card balance, because interest is added to what you owe and then charged interest again.",
+      "explanation": "Compounding on debt increases what you owe.",
+      "misconception": "Choosing the savings account.",
+      "excerpt": "unpaid credit card balances can become large quickly",
+      "key_points": [],
+      "options": [
+        "A savings account that grows each year",
+        "An unpaid credit card balance that grows",
+        "A fixed 50 dollar yearly payment"
+      ],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-on-debt",
+      "type": "explain",
+      "front": "Explain how compound interest can help a saver but hurt a borrower.",
+      "back": "For a saver, interest is added to the balance and earns more interest; for a borrower, interest is added to the debt, so the amount owed grows.",
+      "explanation": "The same mechanism applies in both directions.",
+      "misconception": "Thinking it only helps savers.",
+      "excerpt": "Interest works in the opposite direction on debt",
+      "key_points": [
+        "Interest on interest grows a saver's balance",
+        "Interest added to a debt makes the amount owed grow"
+      ],
+      "options": [],
+      "grounded": true
+    },
+    {
+      "concept_key": "compound-interest-on-debt",
+      "type": "pretest",
+      "front": "Does compound interest only help you, or can it work against you too? Describe when.",
+      "back": "It can work against you on debt, since the amount you owe grows.",
+      "explanation": "Compounding is neutral: it grows whatever balance it applies to.",
+      "misconception": "",
+      "excerpt": "Interest works in the opposite direction on debt",
+      "key_points": [],
+      "options": [],
+      "grounded": true
+    }
+  ]
+}

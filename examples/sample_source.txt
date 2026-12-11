@@ -1,0 +1,17 @@
+Compound Interest: A Beginner's Guide
+
+When you put money into a savings account, the bank pays you for letting it use your money. That payment is called interest. The amount you deposit at the start is called the principal. The annual interest rate is the percentage of the principal that is paid as interest over one year.
+
+Simple interest is calculated only on the principal. If you deposit 1,000 dollars at a simple interest rate of 5 percent, you earn 50 dollars every year, no matter how long the money stays in the account. After ten years you would have earned 500 dollars in interest.
+
+Compound interest is different. With compound interest, the interest you earn is added to the balance, and the next period's interest is calculated on the new, larger balance. In other words, you earn interest on your interest. The same 1,000 dollars at 5 percent compounded annually grows to 1,050 dollars after one year, and then earns 52.50 dollars in the second year, because 5 percent of 1,050 is 52.50.
+
+The compound interest formula is A = P(1 + r/n)^(nt). In this formula, A is the final amount, P is the principal, r is the annual rate written as a decimal, n is the number of times interest is compounded per year, and t is the number of years. To use it, first convert the percentage to a decimal, then divide by n, add 1, raise the result to the power nt, and multiply by P.
+
+Compounding frequency matters, but less than most people expect. Compounding more often, such as monthly instead of annually, gives a slightly higher final amount because interest starts earning interest sooner. The difference between monthly and daily compounding is usually tiny.
+
+Time matters far more than frequency. Because growth builds on itself, the balance curves upward instead of rising in a straight line. A straight line describes simple interest; a curve that gets steeper describes compound interest. This is why starting to save early is so powerful.
+
+The rule of 72 is a quick way to estimate how long money takes to double. Divide 72 by the annual interest rate as a percentage. At 6 percent, money doubles in about 12 years, because 72 divided by 6 is 12. The rule is an approximation and works best for rates between about 5 and 10 percent.
+
+Interest works in the opposite direction on debt. When you borrow money, compound interest makes the amount you owe grow, which is why unpaid credit card balances can become large quickly.
