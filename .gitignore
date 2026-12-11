@@ -1,0 +1,11 @@
+.recall/
+__pycache__/
+*.pyc
+*.apkg
+recall-*.csv
+recall-*.json
+.venv/
+venv/
+.idea/
+config.json
+.env
